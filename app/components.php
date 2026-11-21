@@ -4,17 +4,19 @@ function button(string $label, ?string $href = null, string $variant = 'primary'
     $tag = $href === null ? 'button' : 'a';
     ?><<?= $tag ?> class="button button--<?= e($variant) ?>" <?= $href === null ? 'type="button"' : 'href="' . e($href) . '"' ?> <?= $attrs ?>><?= e($label) ?><?= $arrow ? icon($arrow) : '' ?></<?= $tag ?>><?php
 }
-function photo(string $id, string $class = '', bool $priority = false, ?string $position = null, string $sizes = '(max-width: 767px) 92vw, 65vw'): void {
+function photo(?string $id, string $class = '', bool $priority = false, ?string $position = null, string $sizes = '(max-width: 767px) 92vw, 65vw'): void {
     global $content;
-    $meta = $content['photos'][$id] ?? null;
-    if (!$meta || !is_file(ROOT . '/public/media/' . $id . '.jpg')) {
+    $meta = $id === null ? null : ($content['photos'][$id] ?? null);
+    $base = $id === null ? 'media' : photoBase($id);
+    if (!$meta || !is_file(ROOT . '/public/' . $base . '/' . $id . '.jpg')) {
         emptyState('사진을 준비하고 있습니다.', '사진이 제공되면 이 자리에 표시합니다.', 'image');
         return;
     }
-    $dimensions = getimagesize(ROOT . '/public/media/' . $id . '.jpg');
-    $small = getimagesize(ROOT . '/public/media/s/' . $id . '.jpg');
-    $format = is_file(ROOT . '/public/media/' . $id . '.webp') ? 'webp' : 'jpg';
-    ?><img class="responsive-image <?= e($class) ?>" src="/media/<?= e($id) ?>.<?= $format ?>" srcset="/media/s/<?= e($id) ?>.<?= $format ?> <?= $small[0] ?>w, /media/<?= e($id) ?>.<?= $format ?> <?= $dimensions[0] ?>w" sizes="<?= e($sizes) ?>" width="<?= $dimensions[0] ?>" height="<?= $dimensions[1] ?>" alt="<?= e($meta[3]) ?>" <?= $priority ? 'fetchpriority="high"' : 'loading="lazy"' ?> decoding="async" style="--photo-focus:<?= e($position ?? $meta[1]) ?>;--photo-focus-mobile:<?= e($meta[2]) ?>"><?php
+    $dimensions = getimagesize(ROOT . '/public/' . $base . '/' . $id . '.jpg');
+    $small = is_file(ROOT . '/public/' . $base . '/s/' . $id . '.jpg') ? getimagesize(ROOT . '/public/' . $base . '/s/' . $id . '.jpg') : $dimensions;
+    $format = is_file(ROOT . '/public/' . $base . '/' . $id . '.webp') ? 'webp' : 'jpg';
+    $smallSrc = is_file(ROOT . '/public/' . $base . '/s/' . $id . '.' . $format) ? '/' . $base . '/s/' . $id . '.' . $format : '/' . $base . '/' . $id . '.' . $format;
+    ?><img class="responsive-image <?= e($class) ?>" src="/<?= $base ?>/<?= e($id) ?>.<?= $format ?>" srcset="<?= e($smallSrc) ?> <?= $small[0] ?>w, /<?= $base ?>/<?= e($id) ?>.<?= $format ?> <?= $dimensions[0] ?>w" sizes="<?= e($sizes) ?>" width="<?= $dimensions[0] ?>" height="<?= $dimensions[1] ?>" alt="<?= e($meta[3]) ?>" <?= $priority ? 'fetchpriority="high"' : 'loading="lazy"' ?> decoding="async" style="--photo-focus:<?= e($position ?? $meta[1]) ?>;--photo-focus-mobile:<?= e($meta[2]) ?>"><?php
 }
 function storyCard(array $story, bool $rising = false): void {
     $open = $story['status'] === 'published';
@@ -27,7 +29,7 @@ function carouselControls(string $label, int $total): void { if ($total < 2) ret
     <div class="carousel-controls"><span class="carousel-count" aria-live="polite">1 / <?= $total ?></span><div><button class="icon-button carousel-prev" type="button" aria-label="<?= e($label) ?> 이전"><?= icon('arrow-left') ?></button><button class="icon-button carousel-next" type="button" aria-label="<?= e($label) ?> 다음"><?= icon('arrow-right') ?></button></div></div>
 <?php }
 function photoCarousel(array $story, string $id = 'photos'): void { global $content; ?>
-    <div class="carousel-block photo-carousel" data-carousel><div class="swiper" id="<?= e($id) ?>" tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="<?= e($story['label']) ?> 사진"><div class="swiper-wrapper"><?php foreach ($story['photos'] as $photo): ?><figure class="swiper-slide photo-slide <?= $content['photos'][$photo][0] === 'P' ? 'photo-slide--portrait' : '' ?>"><?php photo($photo); ?></figure><?php endforeach; ?></div></div><?php carouselControls('사진', count($story['photos'])); ?></div>
+    <div class="carousel-block photo-carousel" data-carousel><div class="swiper" id="<?= e($id) ?>" tabindex="0" role="region" aria-roledescription="캐러셀" aria-label="<?= e($story['label']) ?> 사진"><div class="swiper-wrapper"><?php foreach ($story['photos'] as $photo): ?><figure class="swiper-slide photo-slide <?= ($content['photos'][$photo][0] ?? 'L') === 'P' ? 'photo-slide--portrait' : '' ?>"><?php photo($photo); ?></figure><?php endforeach; ?></div></div><?php carouselControls('사진', count($story['photos'])); ?></div>
 <?php }
 function emptyState(string $title, string $body, string $glyph = ''): void { ?>
     <div class="empty-state"><div><h3><?= e($title) ?></h3><p><?= e($body) ?></p></div></div>
@@ -41,3 +43,18 @@ function consentChoice(string $prefix = ''): void { ?>
 function ambientVideo(string $id = 'ambient-sea', bool $immersive = false): void { ?>
     <section class="media-interlude <?= $immersive ? 'media-interlude--immersive' : '' ?>" <?= $immersive ? 'id="film" aria-labelledby="' . e($id) . '-title"' : 'aria-label="배경 영상"' ?>><div class="ambient-video" data-ambient <?= $immersive ? 'data-autoplay' : '' ?>><video id="<?= e($id) ?>" <?= $immersive ? 'autoplay' : '' ?> muted playsinline loop <?= $immersive ? 'tabindex="0"' : '' ?> preload="none" data-poster="/assets/video/sea-waves-poster.webp" aria-label="전시 배경용 바다 풍경 영상"><source <?= $immersive ? 'data-src' : 'src' ?>="/assets/video/sea-waves-pixabay.mp4" type="video/mp4"><track kind="captions" src="/assets/video/sea-waves.ko.vtt" srclang="ko" label="장면 설명"></video><?php if ($immersive): ?><div class="video-shade" aria-hidden="true"></div><h2 class="video-statement" data-aos="fade" data-aos-anchor-placement="center-bottom" id="<?= e($id) ?>-title"><span>주민의 이야기와</span><span>참여자의 기억이 함께 쌓입니다.</span></h2><?php endif; ?><?php if (!$immersive): ?><button class="video-toggle" type="button" aria-controls="<?= e($id) ?>">영상 재생</button><?php endif; ?><?php if ($immersive): ?><noscript><a class="video-fallback" href="/assets/video/sea-waves-pixabay.mp4">영상 열기</a></noscript><?php endif; ?></div></section>
 <?php }
+function paragraphs(string $text): void {
+    foreach (preg_split("/\n\s*\n/u", trim($text)) ?: [] as $block) if (trim($block) !== '') echo '<p>' . nl2br(e(trim($block)), false) . '</p>';
+}
+function recordList(array $records, bool $withStory = false): void { global $content; ?>
+    <ol class="record-list"><?php foreach ($records as $record): $story = $record['story_id'] ? storyById($record['story_id']) : null; ?><li class="record-card" data-aos="fade-up"><p class="record-meta"><span><?= e($record['code']) ?></span><?php if ($withStory && $story): ?><a class="record-story" href="/story.html?id=<?= $story['id'] ?>"><?= e($story['label']) ?></a><?php endif; ?></p><dl><?php foreach ($content['questions'] as $i => $q): if (($record['answers'][$i] ?? '') === '') continue; ?><dt><?= e($q['title']) ?></dt><dd><?php paragraphs($record['answers'][$i]); ?></dd><?php endforeach; ?></dl></li><?php endforeach; ?></ol>
+<?php }
+function storyVideo(array $story): void {
+    $file = $story['video'] ?? null;
+    if (!$file || !preg_match('#^/uploads/video/[A-Za-z0-9._-]+$#', $file) || !is_file(ROOT . '/public' . $file)) {
+        emptyState('영상을 준비하고 있습니다.', '주민의 음식 이야기를 담은 영상이 들어갈 자리입니다.', 'video');
+        return;
+    }
+    $type = str_ends_with($file, '.webm') ? 'video/webm' : 'video/mp4';
+    ?><video class="story-video" controls playsinline preload="metadata"><source src="<?= e($file) ?>" type="<?= $type ?>"><a href="<?= e($file) ?>">영상 열기</a></video><?php
+}

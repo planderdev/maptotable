@@ -1,0 +1,51 @@
+/* Story map, participation records, story media and saved-record states. */
+.story-map-section{background:var(--surface-elevated);border-top:1px solid var(--border-default)}
+.story-map-layout{display:grid;gap:40px}
+.story-map-copy h2{font-size:var(--heading-lg);line-height:1.2}
+.story-map-copy>p{margin-top:24px;color:var(--text-secondary);font-size:var(--body-lg);max-width:30em;word-break:keep-all}
+.inline-link{color:var(--text-primary);text-decoration:underline;text-underline-offset:5px}
+.story-map-note{margin-top:24px;padding:20px 24px;border-radius:var(--radius-1);background:var(--surface-section);color:var(--text-secondary);font-size:15px}
+.story-map-list{margin-top:32px;display:grid;gap:8px}
+.story-map-list a{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--border-default);font-size:18px;font-weight:600}
+.story-map-list a span{font-family:var(--font-display);color:var(--brand-orange);font-size:15px}
+.story-map-list small{flex-basis:100%;padding-left:40px;color:var(--text-secondary);font-size:14px;font-weight:400}
+.story-map{position:relative;border-radius:var(--radius-2);overflow:hidden;background:var(--surface-section);min-height:420px}
+.story-map-canvas{position:absolute;inset:0;z-index:0}
+.story-map.is-unavailable .story-map-canvas{display:none}
+.story-map.is-unavailable{display:grid;place-items:center;padding:24px}
+.story-pin{background:none;border:0}
+.story-pin span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand-orange);border:3px solid var(--neutral-0);box-shadow:var(--shadow-elevated);color:var(--text-on-brand);font:600 13px/1 var(--font-display)}
+.leaflet-popup-content{display:grid;gap:4px;margin:16px 20px;font-family:var(--font-sans);font-size:14px;line-height:1.5}
+.leaflet-popup-content strong{font-size:16px}
+.leaflet-popup-content small{color:var(--text-secondary)}
+.leaflet-popup-content a{margin-top:8px;font-weight:600;color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
+.leaflet-container{font-family:var(--font-sans)}
+@media (min-width:1024px){.story-map-layout{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.story-map{min-height:600px;position:sticky;top:calc(var(--header-height) + 24px)}}
+
+.shared-records>h2{font-size:var(--heading-md);margin-bottom:40px}
+.record-list{display:grid;gap:16px}
+@media (min-width:1024px){.shared-records .record-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.record-card{padding:32px;border-radius:var(--radius-1);background:var(--surface-elevated);border:1px solid var(--border-default)}
+.story-records .record-card{background:var(--surface-section);border:0}
+.record-meta{display:flex;gap:16px;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-secondary);margin-bottom:20px}
+.record-meta span{font-family:var(--font-display);letter-spacing:.02em}
+.record-story{font-weight:600;color:var(--text-primary);text-decoration:underline;text-underline-offset:4px}
+.record-card dl{display:grid;gap:8px}
+.record-card dt{font-size:13px;color:var(--text-secondary);font-weight:600;margin-top:12px}
+.record-card dt:first-child{margin-top:0}
+.record-card dd{margin:0;font-size:17px;line-height:1.8;word-break:keep-all}
+.record-card dd p+p{margin-top:12px}
+
+.reading-text{font-size:var(--body-lg);line-height:1.9;word-break:keep-all}
+.reading-text p+p{margin-top:1.2em}
+.reading-place{display:flex;gap:12px;align-items:center;font-size:var(--body-lg)}
+.story-video{display:block;width:100%;max-height:80svh;border-radius:var(--radius-1);background:var(--surface-inverse)}
+
+.form-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-alert{margin-bottom:24px;padding:16px 20px;border-radius:var(--radius-1);border:1px solid var(--feedback-error);color:var(--feedback-error);font-size:15px}
+.form-status{margin-top:16px}
+.join-code{margin-top:24px;font-size:18px}
+.join-code strong{font-family:var(--font-display);font-size:24px;margin-left:8px;color:var(--text-primary)}
+.join-done--static p{margin-top:16px;color:var(--text-secondary)}
+.join-done--static .form-actions{margin-top:40px}
+.footer-contact{margin-top:8px}

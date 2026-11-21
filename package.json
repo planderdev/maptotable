@@ -5,19 +5,21 @@
   "description": "PHP-rendered MAP TO TABLE exhibition and shared design system",
   "scripts": {
     "prepare": "node tools/prepare-assets.mjs",
-    "build": "node tools/prepare-assets.mjs && node tools/lint-php.mjs && php tools/check.php",
+    "build": "node tools/prepare-assets.mjs && node tools/lint-php.mjs && php tools/check.php && php tools/check-store.php",
     "lint": "node tools/lint-php.mjs",
     "test:mobile": "node tests/mobile.mjs",
     "test:menu": "node tests/menu.mjs",
     "test:media": "node tests/media-smoke.mjs",
     "optimize:images": "node tools/optimize-images.mjs",
     "test": "node tests/browser.mjs",
-    "start": "php -S 127.0.0.1:8080 -t public router.php"
+    "start": "php -d upload_max_filesize=512M -d post_max_size=520M -S 127.0.0.1:8080 -t public router.php"
   },
   "dependencies": {
     "aos": "2.3.4",
     "gsap": "3.14.2",
+    "leaflet": "^1.9.4",
     "lucide-static": "0.468.0",
+    "qrcode-generator": "^1.4.4",
     "swiper": "14.4.0"
   },
   "devDependencies": {
