@@ -21,6 +21,15 @@ try {
     $assert(count(publishedRecords(3)) === 1 && count(publishedRecords(2)) === 0, 'Published record shows on its own story only');
     setRecordStatus($yes['id'], 'hidden');
     $assert(publishedRecords() === [], 'Hidden record leaves the exhibition');
+    $formula = saveRecord(3, ['=HYPERLINK("x")', '', '', '쉼표, "따옴표"'], 'yes', 'test');
+    $csv = consentCsv(recordsByStatus('all'), [3 => '이야기 03'], ['q1', 'q2', 'q3', 'q4']);
+    $rows = array_map(fn($line) => str_getcsv($line, ',', '"', ''), explode("\n", trim(substr($csv, 3))));
+    $assert(str_starts_with($csv, "\xEF\xBB\xBF"), 'Consent CSV starts with a UTF-8 BOM');
+    $assert(count($rows) === 5 && $rows[1][0] === 'MT-0001' && $rows[1][2] === '공개 동의' && $rows[2][2] === '공개하지 않음', 'Consent CSV lists every record in number order with its choice');
+    $assert($rows[1][1] === '이야기 03' && $rows[2][1] === '전시 전체', 'Consent CSV names the story each record came from');
+    $last = end($rows);
+    $assert($last[6] === "'=HYPERLINK(\"x\")" && $last[9] === '쉼표, "따옴표"', 'Consent CSV neutralises formulas and keeps commas and quotes');
+    deleteRecord($formula['id']);
     $assert(deleteRecord($no['id']) && recordCounts()['all'] === 2, 'Delete removes the record');
     for ($i = 0; $i < RECORD_RATE_LIMIT; $i++) { try { saveRecord(null, ['x'], 'no', 'flood'); } catch (InvalidArgumentException) {} }
     try { saveRecord(null, ['x'], 'no', 'flood'); $assert(false, 'Rate limit applies'); } catch (InvalidArgumentException) {}

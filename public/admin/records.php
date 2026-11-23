@@ -40,6 +40,7 @@ adminHead('참여 기록', 'records');
     <nav class="admin-tabs" aria-label="기록 상태"><?php foreach (['new' => '새 기록', 'published' => '전시 중', 'hidden' => '내림', 'all' => '모두'] as $key => $label): ?><a href="?status=<?= $key ?>" <?= $tab === $key && $query === '' ? 'aria-current="page"' : '' ?>><?= $label ?> <span><?= $counts[$key] ?></span></a><?php endforeach; ?></nav>
     <form class="admin-search" method="get"><label class="sr-only" for="q">기록 번호로 찾기</label><input class="admin-input" id="q" name="q" placeholder="기록 번호 MT-0001" value="<?= e($query) ?>"><button class="button button--outline" type="submit">찾기</button></form>
 </div>
+<p class="admin-export"><a class="button button--outline" href="/admin/export.php" download>공개 동의 자료 내려받기 (CSV)</a><span class="admin-help">모든 기록의 번호, 들어온 이야기, 공개 여부, 전시 상태, 작성 시각, 검토 시각, 답을 한 파일로 받습니다. 결과보고서의 공개 동의 자료에 씁니다.</span></p>
 <?php if (!$records): ?>
     <div class="empty-state"><div><h3><?= $query !== '' ? e($query) . ' 기록이 없습니다.' : '이 상태의 기록이 없습니다.' ?></h3><p>참여 입력에서 보낸 기록이 여기에 쌓입니다.</p></div></div>
 <?php else: ?>

@@ -45,6 +45,9 @@
 .admin-search .button{min-height:52px!important;height:52px!important}
 .admin-search .admin-input{margin:0;width:220px}
 .admin-search .button,.admin-actions .button,.admin-row-actions .button{min-height:44px;height:44px;padding-inline:18px;font-size:14px}
+.admin-export{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:-8px 0 24px}
+.admin-export .button{min-height:44px;height:44px;padding-inline:18px;font-size:14px}
+.admin-export .admin-help{max-width:40em}
 .admin-records{display:grid;gap:16px}
 .admin-record{border:1px solid var(--border-default);border-radius:var(--radius-1);background:var(--surface-elevated);padding:24px}
 .admin-record--published{border-color:var(--feedback-success)}

@@ -192,6 +192,35 @@ function deleteRecord(int $id): bool {
     return $stmt->rowCount() === 1;
 }
 
+/**
+ * Builds the consent export (공개 동의 자료) for the result report: every record in number order,
+ * its consent choice, exhibition status, times and the four answers. UTF-8 with BOM so Excel reads Korean.
+ * @param array<int, string> $storyLabels story id => label
+ * @param array<int, string> $questionTitles
+ */
+function consentCsv(array $records, array $storyLabels, array $questionTitles): string {
+    $labels = ['new' => '새 기록', 'published' => '전시 중', 'hidden' => '내림'];
+    // A cell starting with = + - @ (or tab/CR) would run as a formula in spreadsheet apps.
+    $cell = fn(string $v) => preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v;
+    $out = fopen('php://temp', 'w+');
+    fwrite($out, "\xEF\xBB\xBF");
+    fputcsv($out, array_merge(['기록 번호', '들어온 이야기', '공개 여부', '전시 상태', '작성 시각', '검토 시각'], $questionTitles), ',', '"', '');
+    usort($records, fn($a, $b) => $a['id'] <=> $b['id']);
+    foreach ($records as $r) {
+        $row = [
+            $r['code'], $r['story_id'] ? ($storyLabels[$r['story_id']] ?? '이야기 ' . $r['story_id']) : '전시 전체',
+            $r['consent'] === 'yes' ? '공개 동의' : '공개하지 않음', $labels[$r['status']] ?? $r['status'],
+            $r['created_at'], $r['reviewed_at'] ?? '',
+        ];
+        foreach (array_keys($questionTitles) as $i) $row[] = (string)($r['answers'][$i] ?? '');
+        fputcsv($out, array_map($cell, $row), ',', '"', '');
+    }
+    rewind($out);
+    $csv = stream_get_contents($out);
+    fclose($out);
+    return $csv;
+}
+
 function contactText(): string { return trim(setting('contact')); }
 
 function publicBaseUrl(): string {
