@@ -8,10 +8,15 @@ $archive = storyById(1);
 ?>
 <main id="main" class="liking">
     <section class="liking-intro container" id="top" aria-labelledby="liking-title">
-        <p class="liking-kicker">LIKING FOODTELLERS</p>
-        <h1 id="liking-title">음식을 통해<br>사람과 문화를 잇다</h1>
-        <p class="liking-lead">음식에 담긴 마음과 이야기를 나눕니다.<br>중국, 우즈베키스탄, 스리랑카, 베트남, 제주</p>
-        <a class="liking-scroll-hint" href="#tellers"><span>푸드텔러 만나기</span><?= icon('arrow-down') ?></a>
+        <div class="liking-intro-copy">
+            <p class="liking-kicker">LIKING FOODTELLERS</p>
+            <h1 id="liking-title">음식을 통해<br>사람과 문화를<br class="liking-br-mobile"> 잇다</h1>
+            <p class="liking-lead">음식에 담긴 마음과 이야기를 나눕니다.<br>중국, 우즈베키스탄, 스리랑카, 베트남, 제주</p>
+        </div>
+        <ol class="liking-faces" aria-label="푸드텔러 바로 가기">
+            <?php foreach ($tellers as $t): ?><li><a href="#teller-slide-<?= $t['id'] ?>" data-teller-goto="<?= $t['id'] ?>" style="--face: <?= e($t['face']) ?>; --zoom: <?= e((string)($t['zoom'] ?? 2.3)) ?>"><span class="liking-face-photo"><?php likingImg('teller-' . $t['id'], '', '(max-width: 767px) 30vw, 12vw', '', $t['id'] <= 2); ?></span><span class="liking-face-name"><?= e($t['name']) ?></span><span class="liking-face-food"><?= e($t['food']) ?></span></a></li><?php endforeach; ?>
+        </ol>
+        <a class="liking-scroll-hint" href="#tellers"><span>스크롤하면 푸드텔러가 바뀝니다</span><?= icon('arrow-down') ?></a>
     </section>
 
     <section class="tellers-stage" id="tellers" aria-label="푸드텔러" data-tellers style="--teller-count: <?= count($tellers) ?>">
@@ -23,8 +28,9 @@ $archive = storyById(1);
                         <?php likingImg('teller-' . $t['id'], $t['name'] . ' 푸드텔러의 프로필 사진', '(max-width: 767px) 72vw, 38vw', '', $i === 0); ?>
                         <span class="teller-photo-cue" aria-hidden="true">스토리 보기 <?= icon('arrow-up-right') ?></span>
                     </a>
+                    <span class="teller-bignum" aria-hidden="true"><?= e($t['number']) ?></span>
                     <div class="teller-copy">
-                        <p class="teller-number">FOODTELLER <?= e($t['number']) ?></p>
+                        <p class="teller-number">FOODTELLER <?= e($t['number']) ?> <span>/ <?= sprintf('%02d', count($tellers)) ?></span></p>
                         <h2 class="teller-food"><?= e($t['food']) ?><?php if ($t['foodEn'] !== ''): ?><span><?= e($t['foodEn']) ?></span><?php endif; ?></h2>
                         <p class="teller-name"><?= e($t['name']) ?><span><?= e($t['origin']) ?></span></p>
                         <p class="teller-title"><?= e($t['title']) ?></p>
