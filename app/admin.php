@@ -4,6 +4,15 @@ declare(strict_types=1);
 // MAPTOTABLE_ADMIN_PASSWORD_HASH (server environment or .env.local), never from the repository.
 require_once __DIR__ . '/bootstrap.php';
 
+if (!$storeReady) {
+    http_response_code(503);
+    header('Content-Type: text/html; charset=UTF-8');
+    header('Cache-Control: no-store');
+    header('X-Robots-Tag: noindex, nofollow');
+    echo '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>운영자 화면 | MAP TO TABLE</title><link rel="stylesheet" href="/assets/styles.php"><link rel="stylesheet" href="/assets/admin.css"></head><body class="admin-body"><main class="admin-main"><section class="admin-login"><h1>운영자 화면</h1><p>이 배포에는 기록과 사진을 남길 저장 공간이 없어서 운영자 화면을 쓸 수 없습니다. 운영자 화면은 PHP 호스팅이나 로컬 서버에서 씁니다. 자세한 내용은 저장소의 README에 있습니다.</p><a class="text-link" href="/index.html">전시로 돌아가기</a></section></main></body></html>';
+    exit;
+}
+
 const ADMIN_IDLE_SECONDS = 8 * 3600;
 const PHOTO_MAX_BYTES = 30 * 1024 * 1024;
 const VIDEO_MAX_BYTES = 500 * 1024 * 1024;

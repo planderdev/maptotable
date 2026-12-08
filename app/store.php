@@ -25,9 +25,18 @@ function envValue(string $key): ?string {
     return ($file[$key] ?? '') !== '' ? $file[$key] : null;
 }
 
+/** Thrown where the host has no lasting storage, such as the Vercel deployment. */
+final class StorageUnavailable extends RuntimeException {}
+
+/** Vercel functions get a read-only file system that is wiped between requests, so records would vanish. */
+function storageAvailable(): bool {
+    return envValue('MAPTOTABLE_DB') !== null || envValue('VERCEL') === null;
+}
+
 function db(): PDO {
     static $pdo = null;
     if ($pdo) return $pdo;
+    if (!storageAvailable()) throw new StorageUnavailable('이 배포에는 기록을 남길 저장 공간이 없습니다.');
     $path = envValue('MAPTOTABLE_DB') ?? ROOT . '/storage/maptotable.sqlite';
     if (!is_dir(dirname($path))) mkdir(dirname($path), 0775, true);
     $pdo = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);

@@ -6,12 +6,14 @@ $tokens = require __DIR__ . '/design-tokens.php';
 require __DIR__ . '/store.php';
 // Stories and uploaded photos come from the database; content.php is the first-run seed and the fallback.
 $storeReady = true;
+// The seed has no media, text or map fields; give them empty values so the fallback renders the same pages.
+$content['stories'] = array_map(fn($s) => $s + ['video' => null, 'body' => '', 'commentary' => '', 'place' => '', 'lat' => null, 'lng' => null], $content['stories']);
 try {
     $content['stories'] = loadStories();
     $content['photos'] += uploadedPhotos();
 } catch (Throwable $error) {
     $storeReady = false;
-    error_log('MAP TO TABLE store unavailable: ' . $error->getMessage());
+    if (!$error instanceof StorageUnavailable) error_log('MAP TO TABLE store unavailable: ' . $error->getMessage());
 }
 
 function e(mixed $value): string { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
