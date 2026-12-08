@@ -77,7 +77,7 @@ Vercel은 PHP를 기본 지원하지 않아 커뮤니티 런타임 `vercel-php`�
 
 고칠 때 지켜야 할 것입니다.
 
-- 주소 규칙을 바꾸면 `router.php`, `public/.htaccess`, `api/index.php` 세 곳을 함께 고칩니다.
+- 주소 규칙을 바꾸면 `router.php`, `public/.htaccess`, `api/index.php` 세 곳을 함께 고칩니다. `/admin/`처럼 폴더의 `index.php`로 가는 주소는 `vercel.json`에도 넣습니다. 빠지면 Vercel이 그 `index.php` 원본을 파일로 내려보냅니다.
 - `public/`의 CSS·JS·사진·영상은 Vercel이 직접 전송하고, 그 밖의 요청만 PHP로 갑니다. `/`와 `*.php` 주소는 `vercel.json`에서 먼저 PHP로 보냅니다. 이 규칙을 지우면 PHP 원본이 파일로 내려갑니다.
 - `.vercelignore`에서 줄 앞의 `/`는 루트만 가리킵니다. `/media`는 원본 보관본이고 `public/media`는 배포에 필요합니다. `/`를 빼면 사진이 모두 404가 됩니다.
 - `package.json`은 배포에서 제외합니다. 올라가면 Vercel이 `npm run build`의 PHP 검사를 실행하려다 실패합니다. `public/assets/vendor`와 `public/media`는 커밋된 것을 그대로 사용하므로, 의존성이나 사진을 바꾸면 로컬에서 `npm run build`를 실행하고 결과를 커밋합니다.
