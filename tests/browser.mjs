@@ -182,11 +182,12 @@ try {
   await page.locator('[data-step="3"] [data-step-next]').click();
   check('Consent retained',await page.locator('input[name=consent][value=yes]').isChecked());
   await page.locator('[data-form-finish]').click();
-  check('Demo is explicitly not saved',(await page.locator('.join-done').innerText()).includes('저장하지 않았습니다'));
+  await page.locator('.join-done:not([hidden])').waitFor();
+  check('Record saved with a record number',/MT-\d{4}/.test(await page.locator('[data-record-code]').innerText()));
   check('User content escaped',await page.locator('.join-recap script').count()===0);
   const downloadPromise=page.waitForEvent('download');await page.locator('[data-export]').click();const download=await downloadPromise;
   check('Local export works',download.suggestedFilename().endsWith('.txt'));
-  check('Demo sends no POST',post.length===0);
+  check('One POST to the records API',post.length===1&&post[0].endsWith('/api/records.php'));
   const menuOrigin=await page.locator('.site-header').evaluate(header=>{const rect=el=>el.getBoundingClientRect().toJSON();return {logo:rect(header.querySelector('.wordmark')),button:rect(header.querySelector('.menu-toggle'))};});
   await page.locator('.menu-toggle').click();
   check('Mobile menu opens',await page.locator('#mobile-menu').evaluate(el=>el.open));

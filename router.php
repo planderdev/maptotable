@@ -2,7 +2,8 @@
 declare(strict_types=1);
 // PHP development server router; production equivalents in public/.htaccess.
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?? '/');
-$routes = ['/' => 'index.php', '/index.html' => 'index.php', '/story.html' => 'story.php', '/join.html' => 'join.php', '/design-system' => 'design-system.php', '/design-system/' => 'design-system.php'];
+$routes = ['/' => 'index.php', '/index.html' => 'index.php', '/story.html' => 'story.php', '/join.html' => 'join.php', '/design-system' => 'design-system.php', '/design-system/' => 'design-system.php', '/admin' => 'admin/index.php', '/admin/' => 'admin/index.php'];
+if (str_starts_with($path, '/uploads/') && !preg_match('#^/uploads/(s/|video/)?[A-Za-z0-9._-]+\.(jpg|mp4|webm)$#', $path)) { http_response_code(404); require __DIR__ . '/public/404.php'; return true; }
 if (isset($routes[$path])) { require __DIR__ . '/public/' . $routes[$path]; return true; }
 $real = realpath(__DIR__ . '/public' . $path);
 $root = realpath(__DIR__ . '/public');

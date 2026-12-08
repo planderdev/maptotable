@@ -320,28 +320,46 @@
     }));
     $$('[data-step-next]', form).forEach(b => b.addEventListener('click', () => show(Math.min(4, current + 1))));
     $$('[data-step-back]', form).forEach(b => b.addEventListener('click', () => show(Math.max(0, current - 1))));
-    $('[data-edit]', form).addEventListener('click', () => show(0));
     function entries() {
       return $$('textarea', form).map(field => [$(`label[for="${field.id}"]`, form).textContent, field.value.trim() || '(적지 않음)']).concat([['공개 여부', $('input[name="consent"]:checked', form).value === 'yes' ? '전시에 공개합니다' : '공개하지 않습니다']]);
     }
-    $('[data-form-finish]', form).addEventListener('click', event => {
+    const status = $('.form-status', form);
+    let savedCode = '';
+    $('[data-form-finish]', form).addEventListener('click', async event => {
       if (busy) return;
-      busy = true; event.currentTarget.disabled = true;
-      const list = document.createElement('dl');
-      for (const [question, answer] of entries()) {
-        const dt = document.createElement('dt'), dd = document.createElement('dd');
-        dt.textContent = question; dd.textContent = answer; list.append(dt, dd);
-      }
-      $('.join-recap', form).replaceChildren(list);
-      show('done'); busy = false; event.currentTarget.disabled = false;
+      const button = event.currentTarget, label = button.textContent;
+      const answers = $$('textarea', form).map(field => field.value);
+      status.hidden = true;
+      if (!answers.join('').trim()) { status.textContent = '질문 하나 이상에 답을 적어 주세요.'; status.hidden = false; return; }
+      busy = true; button.disabled = true; button.textContent = '보내는 중';
+      const consent = $('input[name="consent"]:checked', form).value;
+      try {
+        const response = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ story: form.dataset.story || null, answers, consent, website: $('#website', form).value }) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.code) throw new Error(result.error || '기록을 저장하지 못했습니다. 적은 내용은 그대로 있으니 잠시 뒤에 다시 보내 주세요.');
+        savedCode = result.code;
+        const list = document.createElement('dl');
+        for (const [question, answer] of entries()) {
+          const dt = document.createElement('dt'), dd = document.createElement('dd');
+          dt.textContent = question; dd.textContent = answer; list.append(dt, dd);
+        }
+        $('.join-recap', form).replaceChildren(list);
+        $('[data-record-code]', form).textContent = savedCode;
+        $('[data-consent-message]', form).textContent = consent === 'yes' ? '운영자가 검토한 뒤 전시에 등록합니다.' : '공개하지 않음을 골라서 전시에는 나오지 않습니다.';
+        $$('textarea, input[type="radio"]', form).forEach(field => { field.disabled = true; });
+        show('done');
+      } catch (error) {
+        status.textContent = error.message || '기록을 저장하지 못했습니다. 잠시 뒤에 다시 보내 주세요.';
+        status.hidden = false; toast(status.textContent);
+      } finally { busy = false; button.disabled = false; button.textContent = label; }
     });
     $('[data-export]', form).addEventListener('click', () => {
       try {
-        const text = 'MAP TO TABLE\n참여 입력 시범 화면의 작성 내용 (전송·저장되지 않음)\n\n' + entries().map(pair => pair.join('\n')).join('\n\n');
-        const url = URL.createObjectURL(new Blob(['\uFEFF' + text], { type: 'text/plain;charset=utf-8' }));
+        const text = `MAP TO TABLE\n나의 음식 기억 (기록 번호 ${savedCode})\n\n` + entries().map(pair => pair.join('\n')).join('\n\n');
+        const url = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/plain;charset=utf-8' }));
         const link = document.createElement('a'); link.href = url; link.download = 'map-to-table-나의-음식-기억.txt'; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000); toast('작성 내용 파일을 내려받습니다.');
-      } catch { toast('파일을 만들지 못했습니다. 내용을 유지했으니 다시 시도해 주세요.'); }
+      } catch { toast('파일을 만들지 못했습니다. 다시 시도해 주세요.'); }
     });
     show(0, false);
   }

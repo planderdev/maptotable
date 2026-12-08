@@ -9,7 +9,7 @@ unset($_SERVER['HTTP_ACCEPT_ENCODING']);
 
 $public = realpath(__DIR__ . '/../public');
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
-$routes = ['/' => 'index.php', '/index.html' => 'index.php', '/story.html' => 'story.php', '/join.html' => 'join.php', '/design-system' => 'design-system.php', '/design-system/' => 'design-system.php'];
+$routes = ['/' => 'index.php', '/index.html' => 'index.php', '/story.html' => 'story.php', '/join.html' => 'join.php', '/design-system' => 'design-system.php', '/design-system/' => 'design-system.php', '/admin' => 'admin/index.php', '/admin/' => 'admin/index.php'];
 
 $file = $routes[$path] ?? null;
 if ($file === null) {

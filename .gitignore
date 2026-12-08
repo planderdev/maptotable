@@ -10,3 +10,7 @@ test-results/
 .DS_Store
 Thumbs.db
 .vercel
+/storage/*
+!/storage/.htaccess
+/public/uploads/*
+!/public/uploads/.htaccess
