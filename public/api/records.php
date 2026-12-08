@@ -44,7 +44,7 @@ try {
     $record = saveRecord($storyId, array_map(fn($a) => is_string($a) ? $a : '', $answers), (string)($input['consent'] ?? 'no'), ipHash());
     respond(201, ['ok' => true, 'code' => $record['code']], $isJson, $storyId);
 } catch (StorageUnavailable $error) {
-    respond(503, ['error' => '이 주소는 화면을 미리 보는 곳이라 기록을 저장하지 않습니다. 운영 주소에서는 저장되고 운영자가 검토합니다.'], $isJson, $storyId);
+    respond(503, ['error' => '지금은 참여 기록을 저장하지 않습니다. 적은 내용은 화면에 그대로 있습니다.'], $isJson, $storyId);
 } catch (InvalidArgumentException $error) {
     respond(422, ['error' => $error->getMessage()], $isJson, $storyId);
 } catch (Throwable $error) {
