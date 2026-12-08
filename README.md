@@ -112,6 +112,21 @@ php -S 127.0.0.1:8080 -t public api/index.php
 
 `public/assets/styles.php`는 실제 토큰, 폰트 선언, Swiper·AOS CSS와 공통 CSS를 한 응답으로 제공합니다. 개별 토큰 CSS는 `/assets/tokens.php`에서도 확인할 수 있습니다. DS에 별도의 복제 컴포넌트를 만들지 않았습니다.
 
+## LIKING 메인과 푸드텔러
+
+`/`(index.php)는 라이킹 메인입니다. 푸드텔러 5명이 한 화면에 고정된 채 스크롤할 때마다 한 사람씩 바뀌고, 사진이나 "스토리 읽기"를 누르면 그 사람의 푸드텔링 스토리가 열립니다. 기존 신촌 전시는 `/sinchon.html`(sinchon.php, 신촌 아카이빙)로 옮겼습니다.
+
+| 대상 | 소스 |
+| --- | --- |
+| 푸드텔러 글 | `app/tellers.php`. 고객사 파일 「홈페이지 넣을 텍스트.docx」(2026-12-07)의 글을 그대로 옮겼습니다. 영어 음식명은 docx에 있는 것만 넣었습니다. |
+| 사진과 로고 | `public/media/liking/`. `teller-N`은 「푸드텔러 프로필 사진」 원본(28, 16, 32, 11, 25번)을 줄인 것이고, `food-N`은 docx에 들어 있던 음식 사진입니다. 로고는 「V7_라이킹토크콘서트.pptx」의 로고 PNG입니다. |
+| 화면 | `public/index.php`, `public/foodteller.php`(스토리 단독 주소), `app/components.php`의 `tellerStory()` |
+| 동작과 스타일 | `public/assets/liking.js`, `public/assets/liking.css` |
+
+- 키컬러는 `liking-purple`(`#4A4E96`)입니다. 앞치마 사진의 로고에서 뽑은 값이라, 로고 원본의 색 값을 받으면 `app/design-tokens.php`에서 바꿉니다.
+- 보라색은 라이킹 메인과 스토리 화면에만 씁니다. 신촌 아카이빙과 참여, 운영자 화면은 기존 주황색 그대로입니다.
+- JavaScript가 없으면 푸드텔러 5명이 차례로 나오고, 링크는 `/foodteller.html?id=번호`로 갑니다. 스토리 창은 주소 끝의 `#teller-번호`로 바로 열 수 있습니다.
+
 ## 사진·원고·공개 상태
 
 원본 사진은 루트 `media/`에 보존했습니다. `media/s/`는 800px 변형, `media/cut/`는 기존 마스크입니다. 새 사진을 추가하면 `app/content.php`의 `photos`에 방향, 데스크톱 초점, 모바일 초점, 대체 텍스트를 등록하고 해당 이야기의 `photos` 배열에 연결합니다.

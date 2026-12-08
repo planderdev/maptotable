@@ -4,6 +4,8 @@ RewriteEngine On
 RewriteRule ^index\.html$ index.php [L,QSA]
 RewriteRule ^story\.html$ story.php [L,QSA]
 RewriteRule ^join\.html$ join.php [L,QSA]
+RewriteRule ^sinchon\.html$ sinchon.php [L,QSA]
+RewriteRule ^foodteller\.html$ foodteller.php [L,QSA]
 RewriteRule ^design-system/?$ design-system.php [L,QSA]
 RewriteRule ^admin$ admin/ [R=301,L]
 ErrorDocument 404 /404.php
