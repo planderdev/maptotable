@@ -28,7 +28,15 @@ $assert(array_column($content['questions'], 'ask') === [
 ], 'Questions verbatim and ordered');
 $tokens = require $root . '/app/design-tokens.php';
 $assert($tokens['primitive']['brand-orange'] === '#F0823A', 'Brand orange exact');
-foreach (['index.php','story.php','join.php','design-system.php','.htaccess'] as $file) $assert(is_file($root . '/public/' . $file), 'Page exists: ' . $file);
+foreach (['index.php','sinchon.php','foodteller.php','story.php','join.php','design-system.php','.htaccess'] as $file) $assert(is_file($root . '/public/' . $file), 'Page exists: ' . $file);
 foreach (['unbounded-latin.woff2','pretendard-variable.woff2'] as $font) $assert(filesize($root . '/public/assets/fonts/' . $font) > 10000, 'Local font exists: ' . $font);
+$tellers = require $root . '/app/tellers.php';
+$assert(array_column($tellers, 'name') === ['사르비아', '찬디마', '좌서가', '하나영', '조병준'], 'Five foodtellers in docx order');
+foreach ($tellers as $t) {
+    foreach (['title', 'quote', 'intro', 'closing'] as $k) $assert(trim($t[$k]) !== '', "Foodteller {$t['id']} has $k");
+    $assert(count($t['story']) > 0 && count($t['foodNote']) > 0, "Foodteller {$t['id']} has story and food text");
+    foreach (['teller-', 'food-'] as $kind) foreach (['', 's/'] as $dir) foreach (['jpg', 'webp'] as $ext) $assert(is_file($root . "/public/media/liking/{$dir}{$kind}{$t['id']}.$ext"), "Image {$dir}{$kind}{$t['id']}.$ext");
+}
+$assert(is_file($root . '/public/media/liking/liking-logo.png'), 'LIKING logo exists');
 if ($failures) { fwrite(STDERR, implode("\n",$failures)); exit(1); }
 echo "Content mapping, exact questions, route files, brand tokens and local assets passed.\n";

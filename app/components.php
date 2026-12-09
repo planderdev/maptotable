@@ -58,3 +58,56 @@ function storyVideo(array $story): void {
     $type = str_ends_with($file, '.webm') ? 'video/webm' : 'video/mp4';
     ?><video class="story-video" controls playsinline preload="metadata"><source src="<?= e($file) ?>" type="<?= $type ?>"><a href="<?= e($file) ?>">영상 열기</a></video><?php
 }
+/** LIKING foodteller images live in public/media/liking with an 800px copy in s/. */
+function likingImg(string $name, string $alt, string $sizes, string $class = '', bool $priority = false): void {
+    $file = ROOT . '/public/media/liking/' . $name . '.jpg';
+    if (!is_file($file)) return;
+    [$w, $h] = getimagesize($file);
+    [$sw] = getimagesize(ROOT . '/public/media/liking/s/' . $name . '.jpg');
+    ?><picture><source type="image/webp" srcset="/media/liking/s/<?= e($name) ?>.webp <?= $sw ?>w, /media/liking/<?= e($name) ?>.webp <?= $w ?>w" sizes="<?= e($sizes) ?>"><img class="<?= e($class) ?>" src="/media/liking/<?= e($name) ?>.jpg" srcset="/media/liking/s/<?= e($name) ?>.jpg <?= $sw ?>w, /media/liking/<?= e($name) ?>.jpg <?= $w ?>w" sizes="<?= e($sizes) ?>" width="<?= $w ?>" height="<?= $h ?>" alt="<?= e($alt) ?>" <?= $priority ? 'fetchpriority="high"' : 'loading="lazy"' ?> decoding="async"></picture><?php
+}
+function tellerById(int $id): ?array {
+    global $tellers;
+    foreach ($tellers as $t) if ($t['id'] === $id) return $t;
+    return null;
+}
+/** One foodteller's full story. Used in the home page dialog and on /foodteller.html. */
+function tellerStory(array $t, bool $inDialog): void {
+    global $tellers;
+    $count = count($tellers);
+    $prev = $tellers[($t['id'] - 2 + $count) % $count];
+    $next = $tellers[$t['id'] % $count];
+    $tag = $inDialog ? 'h2' : 'h1';
+    ?><article class="teller-story" aria-labelledby="teller-<?= $t['id'] ?>-name">
+        <header class="teller-story-head">
+            <p class="teller-story-kicker">FOODTELLER <?= e($t['number']) ?></p>
+            <p class="teller-story-food"><?= e($t['food']) ?><?php if ($t['foodEn'] !== ''): ?> <span><?= e($t['foodEn']) ?></span><?php endif; ?></p>
+            <<?= $tag ?> class="teller-story-name" id="teller-<?= $t['id'] ?>-name"><?= e($t['name']) ?><span><?= e($t['origin']) ?></span></<?= $tag ?>>
+            <p class="teller-story-title"><?= e($t['title']) ?></p>
+            <blockquote class="teller-story-quote"><p><?= e($t['quote']) ?></p></blockquote>
+        </header>
+        <?php tellerFilm($t, $inDialog); ?>
+        <div class="teller-story-media">
+            <figure class="teller-story-portrait"><?php likingImg('teller-' . $t['id'], $t['name'] . ' 푸드텔러의 프로필 사진', '(max-width: 767px) 80vw, 34vw'); ?></figure>
+            <figure class="teller-story-dish"><?php likingImg('food-' . $t['id'], $t['food'], '(max-width: 767px) 80vw, 30vw'); ?><figcaption><?= e($t['food']) ?></figcaption></figure>
+        </div>
+        <div class="teller-story-body">
+            <p class="teller-story-intro"><?= e($t['intro']) ?></p>
+            <section class="teller-story-voice" aria-label="<?= e($t['name']) ?>의 이야기"><?php foreach ($t['story'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></section>
+            <section class="teller-story-dishnote" aria-labelledby="teller-<?= $t['id'] ?>-dish"><h3 id="teller-<?= $t['id'] ?>-dish"><?= e($t['food']) ?></h3><?php foreach ($t['foodNote'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></section>
+            <p class="teller-story-closing"><?= e($t['closing']) ?></p>
+        </div>
+        <nav class="teller-story-nav" aria-label="다른 푸드텔러"><a href="/foodteller.html?id=<?= $prev['id'] ?>" data-open-teller="<?= $prev['id'] ?>"><span>이전</span><?= e($prev['name']) ?>, <?= e($prev['food']) ?></a><a href="/foodteller.html?id=<?= $next['id'] ?>" data-open-teller="<?= $next['id'] ?>"><span>다음</span><?= e($next['name']) ?>, <?= e($next['food']) ?></a></nav>
+    </article><?php
+}
+/**
+ * Foodteller video. Drop public/media/liking/video/teller-N.mp4 (and optionally teller-N.jpg as the still) to fill it.
+ * It plays muted on its own, in a loop, with controls; reduced-motion settings keep it paused.
+ * In the home dialog the file loads only when the story opens.
+ */
+function tellerFilm(array $t, bool $inDialog): void {
+    $base = '/media/liking/video/teller-' . $t['id'];
+    $hasVideo = is_file(ROOT . '/public' . $base . '.mp4');
+    $poster = is_file(ROOT . '/public' . $base . '.jpg') ? $base . '.jpg' : null;
+    ?><section class="teller-story-film" aria-label="<?= e($t['name']) ?>의 영상"><?php if ($hasVideo): ?><video class="teller-film" <?= $inDialog ? 'data-src' : 'src' ?>="<?= e($base) ?>.mp4" <?= $poster ? 'poster="' . e($poster) . '"' : '' ?> muted loop playsinline controls preload="<?= $inDialog ? 'none' : 'metadata' ?>" <?= $inDialog ? '' : 'autoplay' ?> data-teller-film></video><?php else: ?><div class="teller-film-empty"><?= icon('video') ?><p>영상을 준비하고 있습니다.</p></div><?php endif; ?></section><?php
+}

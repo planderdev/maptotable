@@ -3,7 +3,7 @@ declare(strict_types=1);
 // primitive → semantic → component. This file powers both the website and DS.
 return [
     'primitive' => [
-        'brand-orange' => '#F0823A', 'neutral-0' => '#FFFFFF', 'neutral-50' => '#F5F5F2',
+        'brand-orange' => '#F0823A', 'liking-purple' => '#4A4E96', 'liking-cream' => '#FBF5EA', 'neutral-0' => '#FFFFFF', 'neutral-50' => '#F5F5F2',
         'neutral-100' => '#EAEAE5', 'neutral-200' => '#D5D5CE', 'neutral-500' => '#676961',
         'neutral-700' => '#42443D', 'neutral-900' => '#121212', 'neutral-950' => '#171914',
         'green-700' => '#376043', 'red-700' => '#A32924', 'amber-800' => '#76500D',
