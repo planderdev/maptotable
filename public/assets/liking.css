@@ -171,3 +171,8 @@ html.has-teller-dialog{overflow:hidden}
 
 .footer-brand--liking{color:var(--liking-cream)}
 .footer-brand--liking .liking-logo{height:clamp(48px,9vw,140px)}
+
+/* Footer is the brand only (client request 2026-12-09): no divider under it. */
+.site-footer .footer-brand{border-bottom:0;padding-bottom:0}
+.site-footer{padding-bottom:64px}
+@media (max-width:767px){.site-footer{padding-bottom:40px}}
