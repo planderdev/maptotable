@@ -47,10 +47,8 @@ function siteHeader(string $active = ''): void { ?>
     <dialog class="mobile-menu" id="mobile-menu" aria-label="모바일 메뉴"><div class="menu-top"><a class="wordmark" href="/index.html" aria-label="LIKING 홈"><span class="liking-logo" aria-hidden="true"></span></a><button class="menu-close icon-button" type="button" data-menu-close aria-label="메뉴 닫기" autofocus><?= icon('menu', 'menu-glyph') ?></button></div><nav aria-label="모바일 메뉴"><a href="/index.html#tellers">푸드텔러</a><a href="/sinchon.html">신촌 아카이빙</a><a href="/sinchon.html#map">지도</a><a href="/sinchon.html#program">프로그램</a></nav></dialog>
     <noscript><nav class="nojs-navigation" aria-label="메뉴"><a href="/index.html#tellers">푸드텔러</a><a href="/sinchon.html">신촌 아카이빙</a><a href="/sinchon.html#map">지도</a><a href="/sinchon.html#program">프로그램</a></nav></noscript>
 <?php }
-function footer(string $brand = 'MAP TO TABLE', string $brandHref = '/sinchon.html'): void { global $content;
-    $contact = safeContact();
-    $text = $contact === '' ? $content['footer'] : trim((string)preg_replace('/\s*문의 창구는 정해지는 대로 넣습니다\.?/u', '', $content['footer'])); ?>
-    <footer class="site-footer container"><a class="footer-brand<?= $brand === 'LIKING' ? ' footer-brand--liking' : '' ?>" data-aos="fade-up" href="<?= e($brandHref) ?>"><?php if ($brand === 'LIKING'): ?><span class="liking-logo" role="img" aria-label="LIKING"></span><?php else: ?><?= e($brand) ?><?php endif; ?></a><div class="footer-bottom" data-aos="fade-up" data-aos-delay="50"><p>딜리셔스라이프랩</p><div><p><?= e($text) ?></p><?php if ($contact !== ''): ?><p class="footer-contact">고치거나 지워 달라는 요청: <?= e($contact) ?></p><?php endif; ?><p><?= e($content['draft']) ?></p></div><a class="text-link" href="/design-system.php">디자인시스템</a></div></footer><div class="toast" role="status" aria-live="polite"></div></body></html>
+function footer(string $brand = 'MAP TO TABLE', string $brandHref = '/sinchon.html'): void { global $content; ?>
+    <footer class="site-footer container"><a class="footer-brand<?= $brand === 'LIKING' ? ' footer-brand--liking' : '' ?>" data-aos="fade-up" href="<?= e($brandHref) ?>"><?php if ($brand === 'LIKING'): ?><span class="liking-logo" role="img" aria-label="LIKING"></span><?php else: ?><?= e($brand) ?><?php endif; ?></a></footer><div class="toast" role="status" aria-live="polite"></div></body></html>
 <?php }
 function safeContact(): string { global $storeReady; if (!$storeReady) return ''; try { return contactText(); } catch (Throwable) { return ''; } }
 require __DIR__ . '/components.php';
