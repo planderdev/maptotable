@@ -13,9 +13,6 @@ $archive = storyById(1);
             <h1 id="liking-title">음식을 통해<br>사람과 문화를<br class="liking-br-mobile"> 잇다</h1>
             <p class="liking-lead">음식에 담긴 마음과 이야기를 나눕니다.<br>중국, 우즈베키스탄, 스리랑카, 베트남, 제주</p>
         </div>
-        <ol class="liking-faces" aria-label="푸드텔러 바로 가기">
-            <?php foreach ($tellers as $t): ?><li><a href="#teller-slide-<?= $t['id'] ?>" data-teller-goto="<?= $t['id'] ?>" style="--face: <?= e($t['face']) ?>; --zoom: <?= e((string)($t['zoom'] ?? 2.3)) ?>"><span class="liking-face-photo"><?php likingImg('teller-' . $t['id'], '', '(max-width: 767px) 30vw, 12vw', '', $t['id'] <= 2); ?></span><span class="liking-face-name"><?= e($t['name']) ?></span><span class="liking-face-food"><?= e($t['food']) ?></span></a></li><?php endforeach; ?>
-        </ol>
         <a class="liking-scroll-hint" href="#tellers"><span>스크롤하면 푸드텔러가 바뀝니다</span><?= icon('arrow-down') ?></a>
     </section>
 
@@ -49,7 +46,6 @@ $archive = storyById(1);
 
     <?php if (is_file(ROOT . '/public/media/liking/video/liking-film.mp4')): ?>
     <section class="liking-film container" id="film" aria-labelledby="film-title">
-        <div class="liking-film-head" data-aos="fade-up"><p class="liking-kicker">LIKING FILM</p><h2 id="film-title">라이킹 영상</h2></div>
         <div class="liking-film-frame" data-aos="fade-up"><video class="liking-film-video" src="/media/liking/video/liking-film.mp4" <?= is_file(ROOT . '/public/media/liking/video/liking-film.jpg') ? 'poster="/media/liking/video/liking-film.jpg"' : '' ?> muted loop playsinline controls preload="none" data-film-autoplay aria-label="라이킹 영상"></video></div>
     </section>
     <?php endif; ?>

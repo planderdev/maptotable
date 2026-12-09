@@ -13,33 +13,23 @@ body[data-page=liking] :focus-visible,body[data-page=teller] :focus-visible{outl
 .liking-kicker{font-family:var(--font-display);font-size:12px;letter-spacing:.18em;color:var(--liking-purple)}
 @media (max-width:767px){body[data-page=liking] .header-join,body[data-page=teller] .header-join{min-height:40px;height:40px;padding:0 14px;font-size:13px;border-radius:12px}}
 
-/* Intro: headline and the five faces. Mobile first. */
+/* Intro headline. Mobile first. */
 .liking-intro{display:grid;gap:28px;align-content:start;padding-block:40px 48px}
 .liking-intro-copy{display:grid;gap:18px}
 .liking-intro h1{font-size:clamp(2.6rem,11.5vw,8rem);line-height:1.05;letter-spacing:-.055em;font-weight:700;word-break:keep-all}
 .liking-br-mobile{display:inline}
 .liking-lead{font-size:var(--body-lg);color:var(--text-secondary);line-height:1.8;word-break:keep-all}
-.liking-faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.liking-faces a{display:grid;gap:6px;color:inherit}
-.liking-face-photo{display:block;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--liking-cream)}
-.liking-face-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--face);transform:scale(var(--zoom,2.3));transform-origin:var(--face);transition:transform var(--motion-reveal) var(--ease-out)}
-.liking-faces a:hover .liking-face-photo img,.liking-faces a:focus-visible .liking-face-photo img{transform:scale(calc(var(--zoom,2.3) * 1.08))}
-.liking-face-name{font-size:12px;font-weight:700;text-align:center}
-.liking-face-food{display:none}
 .liking-scroll-hint{display:inline-flex;gap:10px;align-items:center;justify-self:start;min-height:44px;font-size:14px;font-weight:600;color:var(--liking-purple)}
 .liking-scroll-hint .icon{width:18px;height:18px}
 @media (prefers-reduced-motion:no-preference){.liking-scroll-hint .icon{animation:liking-nudge 1.6s ease-in-out infinite}}
 @keyframes liking-nudge{50%{transform:translateY(6px)}}
-@media (min-width:768px){.liking-intro{align-content:center;min-height:calc(100svh - var(--header-height))}.liking-br-mobile{display:none}.liking-faces{gap:14px}.liking-face-name{font-size:14px}.liking-face-food{display:block;font-size:12px;color:var(--text-secondary);text-align:center}}
+@media (min-width:768px){.liking-intro{align-content:center;min-height:calc(100svh - var(--header-height))}.liking-br-mobile{display:none}}
 @media (min-width:1024px){
   .liking-intro{gap:48px;padding-block:56px 40px}
   .liking-intro-copy{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end;column-gap:48px}
   .liking-intro-copy .liking-kicker{grid-column:1/-1}
   .liking-intro h1{font-size:clamp(3.4rem,6.2vw,7.4rem)}
   .liking-lead{padding-bottom:12px}
-  .liking-faces{gap:clamp(12px,1.6vw,24px)}
-  .liking-faces li:nth-child(even){transform:translateY(28px)}
-  .liking-face-photo{border-radius:20px}
 }
 
 /* Foodteller stage. Default (no JS): one foodteller after another. */
@@ -122,8 +112,6 @@ body[data-page=liking] :focus-visible,body[data-page=teller] :focus-visible{outl
 
 /* Home film */
 .liking-film{display:grid;gap:24px;padding-block:var(--section-gap) 0}
-.liking-film-head{display:grid;gap:12px}
-.liking-film-head h2{font-size:var(--heading-lg)}
 .liking-film-frame{border-radius:var(--radius-2);overflow:hidden;background:var(--neutral-900)}
 .liking-film-video{display:block;width:100%;max-height:82svh;object-fit:contain;background:var(--neutral-900)}
 

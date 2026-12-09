@@ -44,12 +44,6 @@
     steps.forEach(step => observer.observe(step));
     const goTo = i => steps[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
     jumps.forEach((jump, i) => jump.addEventListener('click', event => { event.preventDefault(); goTo(i); }));
-    // Face cards on the intro jump to that foodteller's place in the scroll.
-    document.querySelectorAll('[data-teller-goto]').forEach(link => link.addEventListener('click', event => {
-      const i = Number(link.dataset.tellerGoto) - 1;
-      if (!steps[i]) return;
-      event.preventDefault(); goTo(i);
-    }));
   }
 
   function storyDialogs() {
