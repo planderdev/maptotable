@@ -1,17 +1,17 @@
 <?php
 require_once __DIR__ . '/../app/bootstrap.php';
 // LIKING home: five foodtellers. Scrolling changes the person; the photo opens that person's foodtelling story.
-// Text comes from the client's file 홈페이지 넣을 텍스트.docx and the talk concert deck (V7_라이킹토크콘서트.pptx).
-head('푸드텔러', 'liking', null, 'LIKING', '다섯 명의 푸드텔러가 고향의 음식과 이야기를 나누는 라이킹의 푸드텔링.');
+// Text comes from the client's file 홈페이지 넣을 텍스트.docx. Headline and group photo first: client request (2026-12-09).
+head('푸드텔러', 'liking', null, 'LIKING', '푸드텔링으로 사람과 문화를 연결하고 더 나은 라이프스타일을 디자인 합니다.');
 siteHeader();
 $archive = storyById(1);
 ?>
 <main id="main" class="liking">
-    <section class="liking-intro container" id="top" aria-labelledby="liking-title">
-        <div class="liking-intro-copy">
+    <section class="liking-intro" id="top" aria-labelledby="liking-title">
+        <figure class="liking-group"><?php likingImg('group', '앞치마를 입고 라이킹의 L자 손동작을 한 푸드텔러들', '100vw', '', true); ?></figure>
+        <div class="liking-intro-copy container">
             <p class="liking-kicker">LIKING FOODTELLERS</p>
-            <h1 id="liking-title">음식을 통해<br>사람과 문화를<br class="liking-br-mobile"> 잇다</h1>
-            <p class="liking-lead">음식에 담긴 마음과 이야기를 나눕니다.<br>중국, 우즈베키스탄, 스리랑카, 베트남, 제주</p>
+            <h1 id="liking-title">푸드텔링으로 사람과 문화를 연결하고<br>더 나은 라이프스타일을 <span class="nowrap">디자인 합니다.</span></h1>
         </div>
     </section>
 

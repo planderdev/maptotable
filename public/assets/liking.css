@@ -13,19 +13,18 @@ body[data-page=liking] :focus-visible,body[data-page=teller] :focus-visible{outl
 .liking-kicker{font-family:var(--font-display);font-size:12px;letter-spacing:.18em;color:var(--liking-purple)}
 @media (max-width:767px){body[data-page=liking] .header-join,body[data-page=teller] .header-join{min-height:40px;height:40px;padding:0 14px;font-size:13px;border-radius:12px}}
 
-/* Intro headline. Mobile first. */
-.liking-intro{display:grid;gap:28px;align-content:start;padding-block:40px 48px}
-.liking-intro-copy{display:grid;gap:18px}
-.liking-intro h1{font-size:clamp(2.6rem,11.5vw,8rem);line-height:1.05;letter-spacing:-.055em;font-weight:700;word-break:keep-all}
-.liking-br-mobile{display:inline}
-.liking-lead{font-size:var(--body-lg);color:var(--text-secondary);line-height:1.8;word-break:keep-all}
-@media (min-width:768px){.liking-intro{align-content:center;min-height:calc(100svh - var(--header-height))}.liking-br-mobile{display:none}}
+/* Intro: the group photo first, then the headline. Mobile first. */
+.liking-intro{display:grid;gap:8px;padding-block:8px 56px}
+.liking-group{margin:0;padding-inline:var(--layout-gutter)}
+.liking-group img{display:block;width:100%;height:auto;max-height:calc(100svh - var(--header-height) - 160px);object-fit:contain}
+.liking-intro-copy{display:grid;gap:14px}
+.nowrap{white-space:nowrap}
+.liking-intro h1{font-size:clamp(1.5rem,6.2vw,4.6rem);line-height:1.22;letter-spacing:-.045em;font-weight:700;word-break:keep-all}
 @media (min-width:1024px){
-  .liking-intro{gap:48px;padding-block:56px 40px}
-  .liking-intro-copy{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end;column-gap:48px}
-  .liking-intro-copy .liking-kicker{grid-column:1/-1}
-  .liking-intro h1{font-size:clamp(3.4rem,6.2vw,7.4rem)}
-  .liking-lead{padding-bottom:12px}
+  .liking-intro{gap:16px;padding-block:16px 96px}
+  .liking-group img{max-height:calc(100svh - var(--header-height) - 230px);margin-inline:auto;width:auto;max-width:100%}
+  .liking-intro h1{font-size:clamp(2rem,3.4vw,3.6rem)}
+  .liking-intro-copy{justify-items:center;text-align:center}
 }
 
 /* Foodteller stage. Default (no JS): one foodteller after another. */
