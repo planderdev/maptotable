@@ -38,5 +38,6 @@ foreach ($tellers as $t) {
     foreach (['teller-', 'food-'] as $kind) foreach (['', 's/'] as $dir) foreach (['jpg', 'webp'] as $ext) $assert(is_file($root . "/public/media/liking/{$dir}{$kind}{$t['id']}.$ext"), "Image {$dir}{$kind}{$t['id']}.$ext");
 }
 $assert(is_file($root . '/public/media/liking/liking-logo.png'), 'LIKING logo exists');
+foreach (['group.jpg', 'group.webp', 's/group.jpg', 's/group.webp'] as $f) $assert(is_file($root . '/public/media/liking/' . $f), 'Group photo ' . $f);
 if ($failures) { fwrite(STDERR, implode("\n",$failures)); exit(1); }
 echo "Content mapping, exact questions, route files, brand tokens and local assets passed.\n";
