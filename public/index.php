@@ -13,7 +13,6 @@ $archive = storyById(1);
             <h1 id="liking-title">음식을 통해<br>사람과 문화를<br class="liking-br-mobile"> 잇다</h1>
             <p class="liking-lead">음식에 담긴 마음과 이야기를 나눕니다.<br>중국, 우즈베키스탄, 스리랑카, 베트남, 제주</p>
         </div>
-        <a class="liking-scroll-hint" href="#tellers"><span>스크롤하면 푸드텔러가 바뀝니다</span><?= icon('arrow-down') ?></a>
     </section>
 
     <section class="tellers-stage" id="tellers" aria-label="푸드텔러" data-tellers style="--teller-count: <?= count($tellers) ?>">
