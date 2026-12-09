@@ -6,6 +6,17 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dialogs = [...document.querySelectorAll('.teller-dialog')];
 
+  // Story videos play muted on their own; reduced-motion settings leave them paused with controls.
+  function playFilms(root) {
+    root.querySelectorAll('[data-teller-film]').forEach(video => {
+      if (!video.getAttribute('src') && video.dataset.src) { video.src = video.dataset.src; video.load(); }
+      video.muted = true;
+      if (reduce.matches) { video.pause(); return; }
+      video.play().catch(() => {});
+    });
+  }
+  function stopFilms(root) { root.querySelectorAll('[data-teller-film]').forEach(video => video.pause()); }
+
   function stageScroll() {
     if (!stage) return;
     const slides = [...stage.querySelectorAll('.teller-slide')];
@@ -51,12 +62,14 @@
       dialogs.forEach(d => { if (d.open && d !== dialog) d.close(); });
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
+      dialogs.forEach(d => { if (d !== dialog) stopFilms(d); });
+      playFilms(dialog);
       document.documentElement.classList.add('has-teller-dialog');
       if (push && location.hash !== `#teller-${id}`) history.pushState({ teller: id }, '', `#teller-${id}`);
       return true;
     }
     function closeAll(pop = false) {
-      dialogs.forEach(d => { if (d.open) d.close(); });
+      dialogs.forEach(d => { stopFilms(d); if (d.open) d.close(); });
       document.documentElement.classList.remove('has-teller-dialog');
       if (!pop && /^#teller-\d+$/.test(location.hash)) history.pushState(null, '', location.pathname + location.search + '#tellers');
       if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
@@ -81,6 +94,30 @@
     if (m) open(m[1], false);
   }
 
-  function init() { stageScroll(); storyDialogs(); }
+  // The standalone story page: autoplay unless motion is reduced.
+  function pageFilms() {
+    const page = document.querySelector('.teller-page');
+    if (page) playFilms(page);
+  }
+
+  // Home film between the foodtellers and the Sinchon archive: plays muted while on screen.
+  function homeFilm() {
+    const video = document.querySelector('[data-film-autoplay]');
+    if (!video || !('IntersectionObserver' in window)) return;
+    let userPaused = false;
+    video.addEventListener('pause', () => { if (video.dataset.auto !== '1') userPaused = true; video.dataset.auto = ''; });
+    video.addEventListener('play', () => { userPaused = false; });
+    new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (reduce.matches || userPaused) return;
+        if (video.preload === 'none') { video.preload = 'auto'; }
+        // Browsers only autoplay muted video; after that, keep whatever sound setting the viewer chose.
+        if (!video.dataset.started) { video.muted = true; video.dataset.started = '1'; }
+        video.play().catch(() => {});
+      } else if (!video.paused) { video.dataset.auto = '1'; video.pause(); }
+    }), { threshold: 0.35 }).observe(video);
+  }
+
+  function init() { stageScroll(); storyDialogs(); pageFilms(); homeFilm(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

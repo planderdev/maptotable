@@ -14,4 +14,5 @@ siteHeader();
     <a class="text-link back-link" href="/index.html#teller-step-<?= $t['id'] ?>">푸드텔러 목록</a>
     <?php tellerStory($t, false); ?>
 </main>
+<script defer src="/assets/liking.js"></script>
 <?php footer('LIKING', '/index.html'); ?>

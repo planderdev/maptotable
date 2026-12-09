@@ -47,6 +47,13 @@ $archive = storyById(1);
         <div class="tellers-steps" aria-hidden="true"><?php foreach ($tellers as $t): ?><div class="teller-step" id="teller-step-<?= $t['id'] ?>" data-step="<?= $t['id'] ?>"></div><?php endforeach; ?></div>
     </section>
 
+    <?php if (is_file(ROOT . '/public/media/liking/video/liking-film.mp4')): ?>
+    <section class="liking-film container" id="film" aria-labelledby="film-title">
+        <div class="liking-film-head" data-aos="fade-up"><p class="liking-kicker">LIKING FILM</p><h2 id="film-title">라이킹 영상</h2></div>
+        <div class="liking-film-frame" data-aos="fade-up"><video class="liking-film-video" src="/media/liking/video/liking-film.mp4" <?= is_file(ROOT . '/public/media/liking/video/liking-film.jpg') ? 'poster="/media/liking/video/liking-film.jpg"' : '' ?> muted loop playsinline controls preload="none" data-film-autoplay aria-label="라이킹 영상"></video></div>
+    </section>
+    <?php endif; ?>
+
     <section class="liking-archive container" aria-labelledby="archive-title">
         <div class="liking-archive-copy" data-aos="fade-up">
             <p class="liking-kicker">SINCHON ARCHIVE</p>

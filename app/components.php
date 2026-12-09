@@ -86,6 +86,7 @@ function tellerStory(array $t, bool $inDialog): void {
             <p class="teller-story-title"><?= e($t['title']) ?></p>
             <blockquote class="teller-story-quote"><p><?= e($t['quote']) ?></p></blockquote>
         </header>
+        <?php tellerFilm($t, $inDialog); ?>
         <div class="teller-story-media">
             <figure class="teller-story-portrait"><?php likingImg('teller-' . $t['id'], $t['name'] . ' 푸드텔러의 프로필 사진', '(max-width: 767px) 80vw, 34vw'); ?></figure>
             <figure class="teller-story-dish"><?php likingImg('food-' . $t['id'], $t['food'], '(max-width: 767px) 80vw, 30vw'); ?><figcaption><?= e($t['food']) ?></figcaption></figure>
@@ -98,4 +99,15 @@ function tellerStory(array $t, bool $inDialog): void {
         </div>
         <nav class="teller-story-nav" aria-label="다른 푸드텔러"><a href="/foodteller.html?id=<?= $prev['id'] ?>" data-open-teller="<?= $prev['id'] ?>"><span>이전</span><?= e($prev['name']) ?>, <?= e($prev['food']) ?></a><a href="/foodteller.html?id=<?= $next['id'] ?>" data-open-teller="<?= $next['id'] ?>"><span>다음</span><?= e($next['name']) ?>, <?= e($next['food']) ?></a></nav>
     </article><?php
+}
+/**
+ * Foodteller video. Drop public/media/liking/video/teller-N.mp4 (and optionally teller-N.jpg as the still) to fill it.
+ * It plays muted on its own, in a loop, with controls; reduced-motion settings keep it paused.
+ * In the home dialog the file loads only when the story opens.
+ */
+function tellerFilm(array $t, bool $inDialog): void {
+    $base = '/media/liking/video/teller-' . $t['id'];
+    $hasVideo = is_file(ROOT . '/public' . $base . '.mp4');
+    $poster = is_file(ROOT . '/public' . $base . '.jpg') ? $base . '.jpg' : null;
+    ?><section class="teller-story-film" aria-label="<?= e($t['name']) ?>의 영상"><?php if ($hasVideo): ?><video class="teller-film" <?= $inDialog ? 'data-src' : 'src' ?>="<?= e($base) ?>.mp4" <?= $poster ? 'poster="' . e($poster) . '"' : '' ?> muted loop playsinline controls preload="<?= $inDialog ? 'none' : 'metadata' ?>" <?= $inDialog ? '' : 'autoplay' ?> data-teller-film></video><?php else: ?><div class="teller-film-empty"><?= icon('video') ?><p>영상을 준비하고 있습니다.</p></div><?php endif; ?></section><?php
 }
